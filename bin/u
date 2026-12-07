@@ -60,17 +60,6 @@ update_cargo_bins() {
     cargo install --locked "${crates[@]}"
 }
 
-# eMudhra workaround (2026-10-21): once Apple drops the two roots from /etc/ssl/cert.pem,
-# CURL_CA_BUNDLE in .zshrc and git's http.sslCAInfo can be removed
-check_emudhra() {
-    if grep -q -e "AAA Certificate Services" -e "emSign ECC Root CA - G3" /etc/ssl/cert.pem; then
-        echo "eMudhra: /etc/ssl/cert.pem is not fixed yet; keep CURL_CA_BUNDLE and http.sslCAInfo"
-    else
-        echo "eMudhra: /etc/ssl/cert.pem is fixed. Remove CURL_CA_BUNDLE from .zshrc and run:"
-        echo "    git config --global --unset http.sslCAInfo"
-    fi
-}
-
 cmd_update() {
     if has brew; then
         header "Homebrew"
@@ -107,9 +96,6 @@ cmd_update() {
 
     header "macOS (list only; apply from System Settings)"
     softwareupdate --list
-
-    header "Checks"
-    check_emudhra
 
     mkdir -p "${U_STAMP:h}" && touch "$U_STAMP"
     report

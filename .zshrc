@@ -150,7 +150,3 @@ export PATH="$HOME/.moon/bin:$PATH"
 # Assigning the arrays also drops the duplicates (typeset -U in .zshenv).
 path=("$HOME/.local/bin" $path)
 fpath=($fpath)
-
-# eMudhra workaround (2026-10-21): /etc/ssl/cert.pem still trusts the compromised chain, so point /usr/bin/curl at Homebrew's CA bundle.
-# `u` reports whether it can be removed
-export CURL_CA_BUNDLE=/opt/homebrew/etc/ca-certificates/cert.pem
