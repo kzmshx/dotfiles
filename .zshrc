@@ -150,3 +150,6 @@ export PATH="$HOME/.moon/bin:$PATH"
 # Assigning the arrays also drops the duplicates (typeset -U in .zshenv).
 path=("$HOME/.local/bin" $path)
 fpath=($fpath)
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
