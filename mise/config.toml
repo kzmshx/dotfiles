@@ -9,4 +9,4 @@ pnpm = "latest"
 # chromium-bidi@157.0.8090-0 (pulled in by puppeteer-core) because it has no provenance while earlier
 # releases did. Published by chrome-devtools-npm like the rest; excluded after review on 2026-11-15.
 "npm:@mermaid-js/mermaid-cli" = { version = "latest", trust_policy_excludes = ["chromium-bidi@157.0.8090-0"] }
-"npm:@kzmshx/chiken" = { version = "0.43.0", allow_low_downloads = true }
+"npm:@kzmshx/chiken" = { version = "0.44.0", allow_low_downloads = true }
